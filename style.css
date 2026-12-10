@@ -108,6 +108,13 @@ button:focus-visible, .lanes:focus-visible { outline: 2px solid var(--accent); o
 .film video { aspect-ratio: 660 / 1430; cursor: pointer; }
 @media (max-width: 760px) { .how { grid-template-columns: 1fr; gap: 36px; } .device { width: 220px; margin: 0 auto; } }
 .free { color: var(--muted); font-size: 15px; }
+/* Apple's App Store badge, unchanged (its own artwork and border), with room around it */
+.store { display: inline-flex; align-items: center; min-height: 44px; border-radius: 10px; transition: transform 0.2s; }
+.store img { display: block; width: auto; height: 50px; }
+.store.small img { height: 40px; }
+.store:hover { transform: translateY(-2px); }
+.store:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.get { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 
 /* the three steps: one light row */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
@@ -141,7 +148,7 @@ button:focus-visible, .lanes:focus-visible { outline: 2px solid var(--accent); o
 
 /* free and Pro */
 .plan { margin: 72px 0 0; padding: 36px 40px; border-radius: 32px; background: radial-gradient(120% 160% at 100% 0%, rgba(255, 122, 51, 0.32), transparent 55%), var(--surface); border: 1px solid var(--line); display: flex; gap: 32px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.plan img { width: 64px; height: 64px; }
+.plan .words > img { width: 64px; height: 64px; }
 .plan h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.035em; margin: 0 0 8px; line-height: 1.08; font-weight: 600; }
 .plan p { margin: 0; color: var(--muted); max-width: 32em; }
 .plan .words { flex: 1 1 320px; display: flex; gap: 24px; align-items: center; }
@@ -162,7 +169,7 @@ footer .credits a { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .pill, .play { transition: none; }
+  .pill, .play, .store { transition: none; }
 }
 
 /* the privacy and terms pages */
