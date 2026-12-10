@@ -141,6 +141,7 @@ button:focus-visible, .lanes:focus-visible { outline: 2px solid var(--accent); o
 .faq summary::after { content: '+'; color: var(--accent); font-size: 24px; font-weight: 400; transition: transform 0.2s; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin: 0 0 18px; color: var(--muted); }
+.how { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }  /* a link to a help page, 44 pt to touch */
 .faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
 
 /* how it works */
@@ -172,13 +173,19 @@ footer .credits a { text-decoration: underline; }
   .pill, .play, .store { transition: none; }
 }
 
-/* the privacy and terms pages */
+/* the text pages: help, privacy, terms */
 .doc { max-width: 720px; padding-bottom: 24px; }
 .doc h1 { font-size: clamp(36px, 5vw, 52px); letter-spacing: -0.04em; line-height: 1.08; margin: 40px 0 6px; font-weight: 600; }
 .doc h2 { font-size: 21px; margin: 36px 0 6px; font-weight: 600; }
 .doc .updated { color: var(--muted); margin: 0 0 26px; font-size: 15px; }
 .doc .lead { color: var(--text); font-size: 20px; }
-.doc ul { padding-left: 22px; }
+.doc h3 { font-size: 17px; margin: 26px 0 2px; font-weight: 600; }
+.doc h3 + p { margin-top: 4px; }
+.doc ul, .doc ol { padding-left: 22px; }
+.doc ol li::marker { color: var(--accent); font-weight: 600; }
+.doc .more { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
+.doc .more li { margin: 0; }
+.doc .more a { display: inline-flex; align-items: center; min-height: 44px; }  /* 44 pt to touch */
 .doc li { margin: 8px 0; color: var(--muted); }
 .doc li b { color: var(--text); font-weight: 600; }
 .doc p { color: var(--muted); }

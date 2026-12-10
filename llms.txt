@@ -1,0 +1,29 @@
+# MatchSong
+
+> MatchSong is an iPhone app that replaces the sound a phone recorded in a video with the original song, automatically and perfectly in sync. You pick a video filmed while music played from a speaker, add the song as a file, and the app finds where the song plays and lines it up to within a thousandth of a second. Then you export a new video with the clean song as its sound.
+
+Facts, as of December 2026:
+
+- Platform: iPhone, iOS 16 or later. On the App Store: https://apps.apple.com/app/id6820799344. An iPad version is coming in the next update; Android later.
+- What it is for: dance class and rehearsal videos with the real song, DJ sets (the recorded mix on videos filmed by the crowd), gigs and concerts (the mixing-desk or recorder sound on a phone or camera video), and any video where the music came from a speaker and sounds muffled, echoing or noisy.
+- How it works: it listens to the video's own sound, finds the same music in the song file, and places the song there. No clap, no manual sliding. Finding takes about a second or two.
+- What it handles: loud rooms, echo, crowds, talking over the music; songs that start, stop, skip or restart during the video; several songs in one video; songs played slower or faster (0.8x to 1.25x found automatically, pitch kept; 0.5x to 2x by hand); long recordings such as a one-hour DJ mix; the small speed difference between two devices.
+- Editing: trim songs and the video, fades and automatic cross-fades, each song's volume, how much of the room's sound to keep, sync fine-tuning by single milliseconds, undo.
+- Export: a new video saved to Photos; the picture is copied untouched (4K and HDR kept) or made smaller (1080p, 720p); AAC sound at 128, 256 or 320 kbps; no watermark. The original video is never changed.
+- Songs: any audio file on the device (MP3, AAC/M4A, WAV, AIFF, FLAC, Apple Lossless). It must be the same recording that played in the video, or a better recording of that same performance. Songs from streaming apps (Apple Music, Spotify) are copy-protected and cannot be used.
+- Price: finding, listening and editing are free and unlimited. Exporting needs MatchSong Pro: Yearly $19.99, Monthly $4.99, Lifetime $49.99 (one purchase), or One video $3.99 (US prices). No ads.
+- Privacy: everything happens on the device. No account, no uploads, no tracking, no data collected.
+- Contact: support@matchsong.com
+
+## Help
+
+- [How MatchSong works](https://matchsong.com/help.html): step by step, what you need, what it handles, prices, common questions
+- [Put the original song on a dance video](https://matchsong.com/dance-video-original-song.html): for dancers, teachers and parents
+- [Put your recorded mix on videos from your DJ set](https://matchsong.com/dj-mix-on-crowd-videos.html): for DJs
+- [Sync a desk or recorder recording to a gig video](https://matchsong.com/concert-video-desk-recording.html): for bands, musicians and videographers
+
+## About
+
+- [Home page with a live demo](https://matchsong.com/)
+- [Privacy policy](https://matchsong.com/privacy.html)
+- [Terms of use](https://matchsong.com/terms.html)
