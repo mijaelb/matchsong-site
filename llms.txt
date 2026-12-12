@@ -1,11 +1,12 @@
 # MatchSong
 
-> MatchSong is an iPhone app that replaces the sound a phone recorded in a video with the original song, automatically and perfectly in sync. You pick a video filmed while music played from a speaker, add the song as a file, and the app finds where the song plays and lines it up to within a thousandth of a second. Then you export a new video with the clean song as its sound.
+> MatchSong is an app for iPhone and iPad that replaces the sound a phone recorded in a video with the original song, automatically and perfectly in sync. You pick a video filmed while music played from a speaker, add the song as a file, and the app finds where the song plays and lines it up to within a thousandth of a second. Then you export a new video with the clean song as its sound.
 
 Facts, as of December 2026:
 
-- Platform: iPhone, iOS 16 or later. On the App Store: https://apps.apple.com/app/id6820799344. An iPad version is coming in the next update; Android later.
-- What it is for: dance class and rehearsal videos with the real song, DJ sets (the recorded mix on videos filmed by the crowd), gigs and concerts (the mixing-desk or recorder sound on a phone or camera video), and any video where the music came from a speaker and sounds muffled, echoing or noisy.
+- Platform: iPhone and iPad, iOS or iPadOS 16 or later. On the App Store: https://apps.apple.com/app/id6820799344. Android later.
+- Languages: the app is in English. Its App Store page is also in Spanish, French, German, Italian and Dutch, and its help in those languages and Portuguese (below).
+- What it is for: dance class and rehearsal videos with the real song, DJ sets (the recorded mix on videos filmed by the crowd), gigs and concerts (the mixing-desk or recorder sound on a phone or camera video), a musician's own mix on the video of that take, a voice recorded on a separate microphone (interviews, lessons, vlogs), and any video where the music came from a speaker and sounds muffled, echoing or noisy.
 - How it works: it listens to the video's own sound, finds the same music in the song file, and places the song there. No clap, no manual sliding. Finding takes about a second or two.
 - What it handles: loud rooms, echo, crowds, talking over the music; songs that start, stop, skip or restart during the video; several songs in one video; songs played slower or faster (0.8x to 1.25x found automatically, pitch kept; 0.5x to 2x by hand); long recordings such as a one-hour DJ mix; the small speed difference between two devices.
 - Editing: trim songs and the video, fades and automatic cross-fades, each song's volume, how much of the room's sound to keep, sync fine-tuning by single milliseconds, undo.
@@ -21,6 +22,19 @@ Facts, as of December 2026:
 - [Put the original song on a dance video](https://matchsong.com/dance-video-original-song.html): for dancers, teachers and parents
 - [Put your recorded mix on videos from your DJ set](https://matchsong.com/dj-mix-on-crowd-videos.html): for DJs
 - [Sync a desk or recorder recording to a gig video](https://matchsong.com/concert-video-desk-recording.html): for bands, musicians and videographers
+- [Put your own recording on your phone video](https://matchsong.com/music-cover-video-studio-audio.html): for musicians filming covers and sessions
+- [Sync a separate microphone recording to an iPhone video](https://matchsong.com/separate-microphone-iphone-video.html): interviews, podcasts, lessons, vlogs
+- [How to sync audio and video on iPhone](https://matchsong.com/sync-audio-video-iphone.html): by hand in an editor, on a computer, or automatically
+- [How to sync audio and video in CapCut on a phone](https://matchsong.com/sync-audio-video-capcut.html): by hand, on a computer, or MatchSong first
+
+## Help in other languages
+
+- [Español](https://matchsong.com/es/como-funciona.html)
+- [Português](https://matchsong.com/pt/como-funciona.html)
+- [Français](https://matchsong.com/fr/comment-ca-marche.html)
+- [Deutsch](https://matchsong.com/de/so-funktioniert-es.html)
+- [Italiano](https://matchsong.com/it/come-funziona.html)
+- [Nederlands](https://matchsong.com/nl/zo-werkt-het.html)
 
 ## About
 

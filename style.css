@@ -141,7 +141,7 @@ button:focus-visible, .lanes:focus-visible { outline: 2px solid var(--accent); o
 .faq summary::after { content: '+'; color: var(--accent); font-size: 24px; font-weight: 400; transition: transform 0.2s; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin: 0 0 18px; color: var(--muted); }
-.how { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }  /* a link to a help page, 44 pt to touch */
+.help-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }  /* a link to a help page, 44 pt to touch (its own name: as .how it also restyled the How it works section, which then no longer stacked on phones) */
 .faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
 
 /* how it works */
