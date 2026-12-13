@@ -15,7 +15,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/InstrumentSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://matchsong.com/">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
+<script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -40,10 +41,10 @@
 </script>
 </head>
 <body>
-<header class="top" id="top">
+<header class="topbar clear" id="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="icon.png" alt=""><span>Match<b>Song</b></span></a>
-    <nav><a class="link" href="#how">How it works</a><a class="link" href="#why">Why</a><a class="link" href="#faq">Questions</a><a class="store small" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="120" height="40"></a></nav>
+    <nav><a class="link" href="#how">How it works</a><a class="link" href="#why">Why</a><a class="link" href="#faq">Questions</a><a class="link" href="help.html">Help</a><a class="store small" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="120" height="40"></a></nav>
   </div>
 </header>
 
@@ -122,7 +123,7 @@
     </section>
 
     <section class="block" id="faq">
-      <div class="split top">
+      <div class="split">
         <div>
           <div class="kicker">Questions</div>
           <h2 class="title">Good to know.</h2>
@@ -141,6 +142,7 @@
     <section class="plan reveal">
       <div class="words"><img src="icon.png" alt=""><div><h2>Your videos, with the real song.</h2><p>On the App Store for iPhone and iPad. Free to try, no account needed.</p></div></div>
       <div class="get"><a class="store" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="150" height="50"></a><span class="free">Android coming soon</span></div>
+      <img class="qr" src="app-store-qr.svg" alt="" width="104" height="104">
     </section>
 
     <footer>
@@ -153,13 +155,13 @@
 </main>
 
 <script>
-document.documentElement.classList.add('js');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
 
-// The top bar turns to glass once the page scrolls; sections rise into view once.
+// The top bar is clear over the hero and turns to glass once the page scrolls; sections rise into view once.
 const topBar = $('top');
-addEventListener('scroll', () => topBar.classList.toggle('solid', scrollY > 8), { passive: true });
+const clearAtTop = () => topBar.classList.toggle('clear', scrollY <= 8);
+clearAtTop(); addEventListener('scroll', clearAtTop, { passive: true });
 const seen = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
 
