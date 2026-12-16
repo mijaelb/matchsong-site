@@ -7,16 +7,17 @@
 <meta name="description" content="How MatchSong for iPhone and iPad finds the music in your video and puts the original song on it, in sync. Steps, what you need, prices and questions.">
 <link rel="canonical" href="https://matchsong.com/help.html">
 <meta name="apple-itunes-app" content="app-id=6820799344">
-<meta name="theme-color" content="#0E0D0C">
+<meta name="theme-color" content="#16110D">
 <meta property="og:title" content="How MatchSong works: replace a video&rsquo;s sound with the original song">
 <meta property="og:description" content="How MatchSong for iPhone and iPad finds the music in your video and puts the original song on it, in sync. Steps, what you need, prices and questions.">
-<meta property="og:image" content="https://matchsong.com/og-image.png">
+<meta property="og:image" content="https://matchsong.com/og-image.jpg">
 <meta property="og:url" content="https://matchsong.com/help.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=7">
-<script src="app-video.js" defer></script>
+<link rel="preload" href="fonts/InstrumentSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=8">
+<script src="page.js" type="module"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -123,18 +124,20 @@
 <link rel="alternate" hreflang="x-default" href="https://matchsong.com/help.html">
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="icon.png" alt=""><span>Match<b>Song</b></span></a>
-    <nav><a class="link" href="./">Home</a><a class="link" href="help.html">Help</a><a class="store small" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="120" height="40"></a></nav>
-  </div>
+<header class="topbar" data-paper="black">
+  <a class="brand" href="./"><svg aria-hidden="true"><use href="icons.svg#lens"/></svg><span>Match<b>Song</b></span></a>
+  <nav><a class="link" href="./">Home</a><a class="link" href="help.html">Help</a><a class="store small" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="120" height="40"></a></nav>
 </header>
-<div class="wrap">
-<main class="doc">
-<div class="kicker">Help</div>
-<h1>How MatchSong works</h1>
 
+<main>
+<header class="opening" data-paper="black">
+<div class="kicker">Help</div>
+<h1>How <em>MatchSong</em> works</h1>
 <p class="lead">MatchSong is an app for iPhone and iPad that replaces the sound your phone recorded in a video with the original song. It listens for the music in the video, finds exactly where the song plays, and lines the clean song up with the picture to within a thousandth of a second.</p>
+<canvas class="line" data-line="becomes-one" aria-hidden="true"></canvas>
+</header>
+
+<article class="doc" data-paper="light">
 
 <h2>The problem it solves</h2>
 <p>When you film a dance, a party or a gig, your phone records the room: echo, a speaker far away, people talking. The music in the video sounds thin and muffled. The song itself, as a file, sounds perfect. Putting it under the video by hand in a video editor takes a long time and is rarely exact. MatchSong does that step for you in about a second.</p>
@@ -227,23 +230,24 @@
 
 <p class="updated">Last updated: 11 December 2026</p>
 
-<section class="plan">
-<div class="words"><img src="icon.png" alt=""><div><h2>Get MatchSong</h2><p>Free to try: finding the song, listening and editing cost nothing. For iPhone and iPad, on the App Store.</p></div></div>
-<div class="get"><a class="store" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="150" height="50"></a></div>
+<section class="card" data-paper="orange">
+<div><h2>Get MatchSong</h2><p>Free to try: finding the song, listening and editing cost nothing. For iPhone and iPad, on the App Store.</p></div>
+<a class="store" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
 <img class="qr" src="app-store-qr.svg" alt="" width="104" height="104">
 </section>
 
-<h2 class="label">More help</h2>
+<h2>More help</h2>
 <ul class="more"><li><a href="dance-video-original-song.html">Dance videos</a></li><li><a href="dj-mix-on-crowd-videos.html">DJ sets</a></li><li><a href="concert-video-desk-recording.html">Live music</a></li><li><a href="music-cover-video-studio-audio.html">Your own recordings</a></li><li><a href="separate-microphone-iphone-video.html">Separate microphone</a></li><li><a href="sync-audio-video-iphone.html">Sync audio and video on iPhone</a></li><li><a href="mailto:support@matchsong.com">support@matchsong.com</a></li></ul>
 
-<h2 class="label">Other languages</h2>
+<h2>Other languages</h2>
 <ul class="more"><li><a href="de/so-funktioniert-es.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="es/como-funciona.html" lang="es" hreflang="es">Español</a></li><li><a href="fr/comment-ca-marche.html" lang="fr" hreflang="fr">Français</a></li><li><a href="it/come-funziona.html" lang="it" hreflang="it">Italiano</a></li><li><a href="nl/zo-werkt-het.html" lang="nl" hreflang="nl">Nederlands</a></li><li><a href="pt/como-funciona.html" lang="pt" hreflang="pt">Português</a></li></ul>
+</article>
 </main>
-  <footer>
-    <a class="brand" href="./"><img src="icon.png" alt=""><span>Match<b>Song</b></span></a>
-    <nav><a href="help.html">Help</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:support@matchsong.com">support@matchsong.com</a></nav>
-    <span>&copy; 2026 MatchSong</span>
-  </footer>
-</div>
+
+<footer data-paper="black">
+  <a class="brand" href="./"><svg aria-hidden="true"><use href="icons.svg#lens"/></svg><span>Match<b>Song</b></span></a>
+  <nav><a href="help.html">Help</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:support@matchsong.com">support@matchsong.com</a></nav>
+  <p>&copy; 2026 MatchSong</p>
+</footer>
 </body>
 </html>

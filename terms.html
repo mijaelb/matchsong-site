@@ -5,24 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MatchSong · Terms of Use</title>
 <link rel="canonical" href="https://matchsong.com/terms.html">
-<meta name="theme-color" content="#0E0D0C">
+<meta name="theme-color" content="#16110D">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="preload" href="fonts/InstrumentSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=8">
+<script src="page.js" type="module"></script>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="icon.png" alt=""><span>Match<b>Song</b></span></a>
-    <nav><a class="link" href="./">Home</a><a class="link" href="help.html">Help</a><a class="store small" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="120" height="40"></a></nav>
-  </div>
+<header class="topbar" data-paper="black">
+  <a class="brand" href="./"><svg aria-hidden="true"><use href="icons.svg#lens"/></svg><span>Match<b>Song</b></span></a>
+  <nav><a class="link" href="./">Home</a><a class="link" href="help.html">Help</a><a class="store small" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="120" height="40"></a></nav>
 </header>
-<div class="wrap">
-<main class="doc">
-<h1>Terms of Use</h1>
-<p class="updated">Last updated: 11 December 2026</p>
 
+<main>
+<header class="opening" data-paper="black">
+<h1><em>Terms</em> of Use</h1>
+<p class="updated">Last updated: 11 December 2026</p>
 <p class="lead">MatchSong is licensed to you under Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>, together with the terms below.</p>
+<canvas class="line" data-line="becomes-one" aria-hidden="true"></canvas>
+</header>
+
+<article class="doc" data-paper="light">
 
 <h2>What MatchSong does</h2>
 <p>MatchSong finds a song in a video you filmed and lines up the original song with it, in time with the video, in place of (or mixed with) the sound your phone recorded. Finding, previewing and editing are free. Exporting the finished video needs MatchSong Pro.</p>
@@ -43,12 +47,13 @@
 
 <h2>Contact</h2>
 <p>Questions: <a href="mailto:support@matchsong.com">support@matchsong.com</a></p>
+</article>
 </main>
-  <footer>
-    <a class="brand" href="./"><img src="icon.png" alt=""><span>Match<b>Song</b></span></a>
-    <nav><a href="help.html">Help</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:support@matchsong.com">support@matchsong.com</a></nav>
-    <span>&copy; 2026 MatchSong</span>
-  </footer>
-</div>
+
+<footer data-paper="black">
+  <a class="brand" href="./"><svg aria-hidden="true"><use href="icons.svg#lens"/></svg><span>Match<b>Song</b></span></a>
+  <nav><a href="help.html">Help</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:support@matchsong.com">support@matchsong.com</a></nav>
+  <p>&copy; 2026 MatchSong</p>
+</footer>
 </body>
 </html>

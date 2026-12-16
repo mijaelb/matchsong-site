@@ -7,16 +7,17 @@
 <meta name="description" content="MatchSong per iPhone trova la musica nel tuo video e ci mette la canzone originale, in sincrono. I passaggi, cosa ti serve e le domande più comuni.">
 <link rel="canonical" href="https://matchsong.com/it/come-funziona.html">
 <meta name="apple-itunes-app" content="app-id=6820799344">
-<meta name="theme-color" content="#0E0D0C">
+<meta name="theme-color" content="#16110D">
 <meta property="og:title" content="Come funziona MatchSong: la canzone originale sul tuo video">
 <meta property="og:description" content="MatchSong per iPhone trova la musica nel tuo video e ci mette la canzone originale, in sincrono. I passaggi, cosa ti serve e le domande più comuni.">
-<meta property="og:image" content="https://matchsong.com/og-image.png">
+<meta property="og:image" content="https://matchsong.com/og-image.jpg">
 <meta property="og:url" content="https://matchsong.com/it/come-funziona.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css?v=7">
-<script src="../app-video.js" defer></script>
+<link rel="preload" href="../fonts/InstrumentSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=8">
+<script src="../page.js" type="module"></script>
 <link rel="alternate" hreflang="en" href="https://matchsong.com/help.html">
 <link rel="alternate" hreflang="de" href="https://matchsong.com/de/so-funktioniert-es.html">
 <link rel="alternate" hreflang="es" href="https://matchsong.com/es/como-funciona.html">
@@ -27,18 +28,22 @@
 <link rel="alternate" hreflang="x-default" href="https://matchsong.com/help.html">
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="../"><img src="../icon.png" alt=""><span>Match<b>Song</b></span></a>
-    <nav><a class="link" href="../">Home</a><a class="link" href="come-funziona.html">Aiuto</a><a class="store small" href="https://apps.apple.com/app/id6820799344"><img src="../app-store.svg" alt="Scarica su App Store" width="120" height="40"></a></nav>
-  </div>
+<header class="topbar" data-paper="black">
+  <a class="brand" href="../"><svg aria-hidden="true"><use href="../icons.svg#lens"/></svg><span>Match<b>Song</b></span></a>
+  <nav><a class="link" href="../">Home</a><a class="link" href="come-funziona.html">Aiuto</a><a class="store small" href="https://apps.apple.com/app/id6820799344"><img src="../app-store.svg" alt="Scarica su App Store" width="120" height="40"></a></nav>
 </header>
-<div class="wrap">
-<main class="doc">
+
+<main>
+<header class="opening" data-paper="black">
 <div class="kicker">Aiuto</div>
-<h1>Come funziona MatchSong</h1>
+<h1>Come funziona <em>MatchSong</em></h1>
 
 <p class="lead">MatchSong è un&rsquo;app per iPhone e iPad che sostituisce l&rsquo;audio registrato dal telefono in un video con la canzone originale. Ascolta la musica del video, trova il punto in cui suona la canzone e allinea la canzone pulita alle immagini con la precisione di un millesimo di secondo.</p>
+<canvas class="line" data-line="becomes-one" aria-hidden="true"></canvas>
+</header>
+
+<article class="doc" data-paper="light">
+
 
 <h2>Passo dopo passo</h2>
 <div class="with-app">
@@ -87,23 +92,24 @@
 
 <p class="updated">Ultimo aggiornamento: 11 dicembre 2026</p>
 
-<section class="plan">
-<div class="words"><img src="../icon.png" alt=""><div><h2>Scarica MatchSong</h2><p>Gratis da provare: trovare la canzone, ascoltare e modificare non costa nulla. Per iPhone e iPad, su App Store.</p></div></div>
-<div class="get"><a class="store" href="https://apps.apple.com/app/id6820799344"><img src="../app-store.svg" alt="Scarica su App Store" width="150" height="50"></a></div>
+<section class="card" data-paper="orange">
+<div><h2>Scarica MatchSong</h2><p>Gratis da provare: trovare la canzone, ascoltare e modificare non costa nulla. Per iPhone e iPad, su App Store.</p></div>
+<a class="store" href="https://apps.apple.com/app/id6820799344"><img src="../app-store.svg" alt="Scarica su App Store" width="162" height="54"></a>
 <img class="qr" src="../app-store-qr.svg" alt="" width="104" height="104">
 </section>
 
-<h2 class="label">Altro aiuto</h2>
+<h2>Altro aiuto</h2>
 <ul class="more"><li><a href="canzone-originale-video-di-ballo.html">Video di ballo</a></li><li><a href="mix-dj-sui-video-del-pubblico.html">Set DJ</a></li><li><a href="registrazione-mixer-video-del-concerto.html">Musica dal vivo</a></li><li><a href="../help.html">Tutto l&rsquo;aiuto, in inglese</a></li><li><a href="mailto:support@matchsong.com">support@matchsong.com</a></li></ul>
 
-<h2 class="label">Altre lingue</h2>
+<h2>Altre lingue</h2>
 <ul class="more"><li><a href="../help.html" lang="en" hreflang="en">English</a></li><li><a href="../de/so-funktioniert-es.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/como-funciona.html" lang="es" hreflang="es">Español</a></li><li><a href="../fr/comment-ca-marche.html" lang="fr" hreflang="fr">Français</a></li><li><a href="../nl/zo-werkt-het.html" lang="nl" hreflang="nl">Nederlands</a></li><li><a href="../pt/como-funciona.html" lang="pt" hreflang="pt">Português</a></li></ul>
+</article>
 </main>
-  <footer>
-    <a class="brand" href="../"><img src="../icon.png" alt=""><span>Match<b>Song</b></span></a>
-    <nav><a href="come-funziona.html">Aiuto</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Termini di utilizzo</a><a href="mailto:support@matchsong.com">support@matchsong.com</a></nav>
-    <span>&copy; 2026 MatchSong</span>
-  </footer>
-</div>
+
+<footer data-paper="black">
+  <a class="brand" href="../"><svg aria-hidden="true"><use href="../icons.svg#lens"/></svg><span>Match<b>Song</b></span></a>
+  <nav><a href="come-funziona.html">Aiuto</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Termini di utilizzo</a><a href="mailto:support@matchsong.com">support@matchsong.com</a></nav>
+  <p>&copy; 2026 MatchSong</p>
+</footer>
 </body>
 </html>

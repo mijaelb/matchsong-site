@@ -7,16 +7,17 @@
 <meta name="description" content="Replace the phone sound of a gig video with the recording from the mixing desk or your own recorder. MatchSong for iPhone lines them up automatically.">
 <link rel="canonical" href="https://matchsong.com/concert-video-desk-recording.html">
 <meta name="apple-itunes-app" content="app-id=6820799344">
-<meta name="theme-color" content="#0E0D0C">
+<meta name="theme-color" content="#16110D">
 <meta property="og:title" content="Sync a desk or recorder recording to your gig video (iPhone)">
 <meta property="og:description" content="Replace the phone sound of a gig video with the recording from the mixing desk or your own recorder. MatchSong for iPhone lines them up automatically.">
-<meta property="og:image" content="https://matchsong.com/og-image.png">
+<meta property="og:image" content="https://matchsong.com/og-image.jpg">
 <meta property="og:url" content="https://matchsong.com/concert-video-desk-recording.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=7">
-<script src="app-video.js" defer></script>
+<link rel="preload" href="fonts/InstrumentSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=8">
+<script src="page.js" type="module"></script>
 <link rel="alternate" hreflang="en" href="https://matchsong.com/concert-video-desk-recording.html">
 <link rel="alternate" hreflang="de" href="https://matchsong.com/de/mischpult-aufnahme-im-konzertvideo.html">
 <link rel="alternate" hreflang="es" href="https://matchsong.com/es/grabacion-de-mesa-en-video-del-concierto.html">
@@ -27,18 +28,20 @@
 <link rel="alternate" hreflang="x-default" href="https://matchsong.com/concert-video-desk-recording.html">
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="icon.png" alt=""><span>Match<b>Song</b></span></a>
-    <nav><a class="link" href="./">Home</a><a class="link" href="help.html">Help</a><a class="store small" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="120" height="40"></a></nav>
-  </div>
+<header class="topbar" data-paper="black">
+  <a class="brand" href="./"><svg aria-hidden="true"><use href="icons.svg#lens"/></svg><span>Match<b>Song</b></span></a>
+  <nav><a class="link" href="./">Home</a><a class="link" href="help.html">Help</a><a class="store small" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="120" height="40"></a></nav>
 </header>
-<div class="wrap">
-<main class="doc">
-<a class="kicker" href="help.html">Help</a>
-<h1>Sync a desk recording to your gig video</h1>
 
+<main>
+<header class="opening" data-paper="black">
+<a class="kicker" href="help.html">Help</a>
+<h1>Sync <em>a desk recording</em> to your gig video</h1>
 <p class="lead">You have a video of the gig from a phone or a camera, and a much better recording of the same performance from the mixing desk or your own recorder. MatchSong finds where that recording belongs in the video and lines it up to within a thousandth of a second, with no clap and no sliding by hand.</p>
+<canvas class="line" data-line="becomes-one" aria-hidden="true"></canvas>
+</header>
+
+<article class="doc" data-paper="light">
 
 <h2>Who this is for</h2>
 <ul>
@@ -73,23 +76,24 @@
 
 <p class="updated">Last updated: 11 December 2026</p>
 
-<section class="plan">
-<div class="words"><img src="icon.png" alt=""><div><h2>Get MatchSong</h2><p>Free to try: finding the song, listening and editing cost nothing. For iPhone and iPad, on the App Store.</p></div></div>
-<div class="get"><a class="store" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="150" height="50"></a></div>
+<section class="card" data-paper="orange">
+<div><h2>Get MatchSong</h2><p>Free to try: finding the song, listening and editing cost nothing. For iPhone and iPad, on the App Store.</p></div>
+<a class="store" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
 <img class="qr" src="app-store-qr.svg" alt="" width="104" height="104">
 </section>
 
-<h2 class="label">More help</h2>
+<h2>More help</h2>
 <ul class="more"><li><a href="help.html">How MatchSong works</a></li><li><a href="dance-video-original-song.html">Dance videos</a></li><li><a href="dj-mix-on-crowd-videos.html">DJ sets</a></li><li><a href="music-cover-video-studio-audio.html">Your own recordings</a></li><li><a href="separate-microphone-iphone-video.html">Separate microphone</a></li><li><a href="mailto:support@matchsong.com">support@matchsong.com</a></li></ul>
 
-<h2 class="label">Other languages</h2>
+<h2>Other languages</h2>
 <ul class="more"><li><a href="de/mischpult-aufnahme-im-konzertvideo.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="es/grabacion-de-mesa-en-video-del-concierto.html" lang="es" hreflang="es">Español</a></li><li><a href="fr/enregistrement-table-de-mixage-video-de-concert.html" lang="fr" hreflang="fr">Français</a></li><li><a href="it/registrazione-mixer-video-del-concerto.html" lang="it" hreflang="it">Italiano</a></li><li><a href="nl/mengtafel-opname-onder-concertvideo.html" lang="nl" hreflang="nl">Nederlands</a></li><li><a href="pt/gravacao-da-mesa-no-video-do-show.html" lang="pt" hreflang="pt">Português</a></li></ul>
+</article>
 </main>
-  <footer>
-    <a class="brand" href="./"><img src="icon.png" alt=""><span>Match<b>Song</b></span></a>
-    <nav><a href="help.html">Help</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:support@matchsong.com">support@matchsong.com</a></nav>
-    <span>&copy; 2026 MatchSong</span>
-  </footer>
-</div>
+
+<footer data-paper="black">
+  <a class="brand" href="./"><svg aria-hidden="true"><use href="icons.svg#lens"/></svg><span>Match<b>Song</b></span></a>
+  <nav><a href="help.html">Help</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:support@matchsong.com">support@matchsong.com</a></nav>
+  <p>&copy; 2026 MatchSong</p>
+</footer>
 </body>
 </html>

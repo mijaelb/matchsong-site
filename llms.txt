@@ -5,7 +5,7 @@
 Facts, as of December 2026:
 
 - Platform: iPhone and iPad, iOS or iPadOS 16 or later. On the App Store: https://apps.apple.com/app/id6820799344. Android later.
-- Languages: the app is in English. Its App Store page is also in Spanish, French, German, Italian and Dutch, and its help in those languages and Portuguese (below).
+- Languages: the app is in English. Its App Store page is in every language Apple offers, and its help also in Spanish, Portuguese, French, German, Italian and Dutch (below).
 - What it is for: dance class and rehearsal videos with the real song, DJ sets (the recorded mix on videos filmed by the crowd), gigs and concerts (the mixing-desk or recorder sound on a phone or camera video), a musician's own mix on the video of that take, a voice recorded on a separate microphone (interviews, lessons, vlogs), and any video where the music came from a speaker and sounds muffled, echoing or noisy.
 - How it works: it listens to the video's own sound, finds the same music in the song file, and places the song there. No clap, no manual sliding. Finding takes about a second or two.
 - What it handles: loud rooms, echo, crowds, talking over the music; songs that start, stop, skip or restart during the video; several songs in one video; songs played slower or faster (0.8x to 1.25x found automatically, pitch kept; 0.5x to 2x by hand); long recordings such as a one-hour DJ mix; the small speed difference between two devices.
