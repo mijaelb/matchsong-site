@@ -10,7 +10,7 @@ const papers = [...document.querySelectorAll('main > [data-paper], body > footer
 const paperAt = height => papers.filter(paper => paper.getBoundingClientRect().top <= height).pop() || papers[0];
 function takeColours() {
   bar.dataset.paper = paperAt(bar.offsetHeight / 2).dataset.paper;
-  document.documentElement.style.background = getComputedStyle(paperAt(innerHeight + 50)).getPropertyValue('--bottom');  // the address bar lies below innerHeight
+  document.documentElement.style.background = getComputedStyle(paperAt(innerHeight + 50)).getPropertyValue('--paper');  // the address bar lies below innerHeight
 }
 takeColours();
 addEventListener('scroll', takeColours, { passive: true });
@@ -24,7 +24,7 @@ const arrivals = new IntersectionObserver(entries => {
     arrivals.unobserve(target);
   }
 }, { rootMargin: '99999px 0px -8% 0px' });
-for (const block of document.querySelectorAll('main > section > :not(.line, ol, ul), main > section li, .card')) {
+for (const block of document.querySelectorAll('main > section > :not(.line, ol, ul), main > section li')) {
   if (block.getBoundingClientRect().top < innerHeight) continue;
   block.dataset.waiting = '';
   arrivals.observe(block);

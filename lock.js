@@ -8,7 +8,7 @@ const canvas = lanes.querySelector('canvas'), pen = canvas.getContext('2d');
 const STEP = 8, BAR = 4;  // points from one bar to the next, and a bar's width
 const RATE = 20;  // bars a second (waves.json)
 const FAR = 1500;  // ms: as far as the song can be pulled
-const FIRST = 30;  // the music's bar at the left edge: it begins quietly under the labels, with enough before it to pull the song to the right
+const FIRST = 30;  // the music's bar at the left edge; the music begins again where it ends
 const points = ms => ms / 1000 * RATE * STEP;
 
 let song = [], recorded = [];  // how high each bar is, from 0 to 1
@@ -50,11 +50,11 @@ function letGo() {
 }
 
 function draw() {
-  const { clientWidth: wide, clientHeight: high } = canvas, middle = high / 2, tall = middle - 14, aside = points(off);
+  const { clientWidth: wide, clientHeight: high } = canvas, middle = high / 2, tall = middle - 6, aside = points(off);
   const style = getComputedStyle(canvas), tones = ink(pen, style, wide), spare = points(FAR) / STEP;
   pen.clearRect(0, 0, wide, high);
   for (let bar = -spare; bar * STEP < wide + points(FAR); bar++) {
-    const x = bar * STEP + BAR, moment = FIRST + bar;
+    const x = bar * STEP, moment = (FIRST + bar + song.length) % song.length;
     pen.globalAlpha = 1;
     pen.fillStyle = style.color;
     rounded(x, middle - 5, -(recorded[moment] || 0) * tall);
@@ -101,7 +101,6 @@ fetch('demo/waves.json').then(answer => answer.json()).then(levels => {
   place(off);
 });
 new ResizeObserver(fit).observe(canvas);
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
 if (!still) {  // it finds its place by itself when it first comes into view
   const first = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;

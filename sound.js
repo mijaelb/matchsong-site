@@ -2,8 +2,9 @@
 // thin copies of one wave that are each a little early or late, fall into step and become one
 // clean wave, the song. Every <canvas class="line"> says in data-line what its line does:
 //   becomes-one  echoes at the left, one wave at the right
-//   clean        one wave
-//   together     the echoes swell around the wave
+//   through      echoes go into the control in the middle, one wave comes out
+//   mixes        one wave goes in, and comes out with as much of the room around it as the slider says
+//   steps        one wave that rests on the steps; its colour goes as far as the app's video is
 //   ends         the wave comes to rest in a tick
 // A line draws itself once, when it first comes into view, and then moves only while it is on the
 // screen. home.js moves the lines with the demo's sound. For people who asked their device for less
@@ -13,7 +14,13 @@ export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // All in the store pictures' own units; a canvas is HIGH of them high, whatever its size.
 const HIGH = 344, THICK = 30, THREAD = 10, SWING = 118, PERIOD = 560;
-const JOIN = 950;  // the echoes become one wave over this distance (data-join: another one)
+const JOIN = 950;  // the echoes become one wave over this distance
+/// How far the echoes are out of step along the line, from 0 (on the wave) to 1. Between these places they are beside a control.
+const APART = {
+  'becomes-one': x => 1 - gently(x, 0, JOIN),
+  through: (x, across) => 1 - gently(x, across * 0.33, across * 0.6),
+  mixes: (x, across, room) => room * gently(x, across * 0.4, across * 0.72),
+};
 const FRONT = 420;  // a line that draws itself has a soft beginning this long
 const ECHOES = [[-215, 0.62], [-140, 1.2], [-70, 0.84], [72, 1.22], [145, 0.7], [220, 1.06]];  // how late each is, and its size
 
@@ -23,7 +30,7 @@ export function gently(x, begins, ends) {
   return way ** 3 * (way * (6 * way - 15) + 10);
 }
 
-/// A paper's tones (--tones in style.css, written as for a CSS gradient) as ink for a pen, across this width.
+/// The tones (--tones in style.css, written as for a CSS gradient) as ink for a pen, across this width.
 export function ink(pen, style, width) {
   const colours = pen.createLinearGradient(0, 0, width, 0), tones = style.getPropertyValue('--tones').split(',');
   tones.forEach((tone, i) => {
@@ -38,12 +45,14 @@ class Line {
     this.canvas = canvas;
     this.pen = canvas.getContext('2d');
     this.does = canvas.dataset.line;
-    this.join = +canvas.dataset.join || JOIN;
+    this.apartAt = APART[this.does];  // none: a line without echoes
+    this.period = PERIOD;
+    this.reached = Infinity;  // steps: how far its colour goes
     this.time = this.moved = 0;
     this.drawn = still ? 1 : 0;  // how much of the line is there
     // What the line shows, and what it is gliding to (glide). The first line begins all out of step:
     this.goal = { echoes: 0, room: 0.6, loudness: 1, speed: 26 };
-    this.now = { ...this.goal, echoes: this.does === 'becomes-one' && !still ? 1 : 0 };
+    this.now = { ...this.goal, echoes: ['becomes-one', 'through'].includes(this.does) && !still ? 1 : 0 };
     canvas.line = this;
     this.fit();
     new ResizeObserver(() => this.fit()).observe(canvas);
@@ -54,6 +63,12 @@ class Line {
   glide(goal) {
     Object.assign(this.goal, goal);
     wake();
+  }
+
+  /// steps: its colour goes this many steps far.
+  reach(steps) {
+    this.reached = steps;
+    if (onScreen.has(this) && still) this.draw();
   }
 
   /// Whether it has nothing left to do, for a line that stands still.
@@ -70,6 +85,7 @@ class Line {
     const style = getComputedStyle(this.canvas);
     this.ink = ink(this.pen, style, this.across);
     this.margin = -parseFloat(style.marginRight) / clientHeight * HIGH;  // from the words' right edge to the screen's
+    if (this.does === 'steps') this.rest(style);
     this.draw();
   }
 
@@ -84,17 +100,24 @@ class Line {
     this.draw();
   }
 
+  /// The wave's low points come to lie on the steps, where they stand in a row; its colour waits there.
+  rest(style) {
+    const [first, second] = [...document.getElementById('steps').children].map(step => step.getBoundingClientRect().left * HIGH / this.canvas.clientHeight);
+    this.inRow = second > first;
+    this.period = this.inRow ? second - first : PERIOD;
+    this.first = first + 26 * HIGH / this.canvas.clientHeight;  // the middle of its number, 52 points wide
+    if (this.inRow) { this.moved = this.first - 0.75 * this.period; this.goal.speed = this.now.speed = 0; }
+    this.pale = style.getPropertyValue('--pale');
+  }
+
   /// How far out of step the echoes are at x: 0 is on the wave.
   apart(x) {
-    const { across, now } = this;
-    let apart = 0;
-    if (this.does === 'becomes-one') apart = 1 - gently(x, 0, this.join);
-    if (this.does === 'together') apart = now.room * gently(x, 0, across * 0.4) * (1 - gently(x, across * 0.6, across));
+    const { across, now } = this, apart = this.apartAt(x, across, now.room);
     return now.echoes > 0 ? apart + (1 - apart) * now.echoes : apart * (1 + now.echoes);
   }
 
   height(x) {
-    return -SWING * this.now.loudness * Math.sin(2 * Math.PI * (x - this.moved) / PERIOD);
+    return -SWING * this.now.loudness * Math.sin(2 * Math.PI * (x - this.moved) / this.period);
   }
 
   draw() {
@@ -103,10 +126,19 @@ class Line {
     pen.clearRect(0, -HIGH / 2, across, HIGH);
     pen.strokeStyle = pen.fillStyle = this.ink;
     if (this.does === 'ends') return this.drawEnd();
-    if (this.does !== 'clean') this.drawEchoes();
-    this.drawWave(across + 20, x => this.height(x),
-      x => this.does === 'becomes-one' ? THREAD + (THICK - THREAD) * gently(1 - this.apart(x), 0.5, 1) : THICK);
+    if (this.apartAt) this.drawEchoes();
+    if (this.inRow) this.drawSteps();
+    else this.drawWave(across + 20, x => this.height(x), this.does === 'becomes-one' || this.does === 'through' ? x => THREAD + (THICK - THREAD) * gently(1 - this.apart(x), 0.5, 1) : () => THICK);
     if (this.drawn < 1) this.hideWhatIsNotDrawnYet();
+  }
+
+  /// The whole wave pale, and in colour as far as it is reached.
+  drawSteps() {
+    const { pen, across } = this, height = x => this.height(x), thick = () => THICK;
+    pen.fillStyle = this.pale;
+    this.drawWave(across + 20, height, thick);
+    pen.fillStyle = this.ink;
+    this.drawWave(Math.min(across + 20, this.first + this.reached * this.period), height, thick);
   }
 
   drawEchoes() {
@@ -201,4 +233,3 @@ const watch = new IntersectionObserver(entries => {
   wake();
 });
 lines.forEach(line => watch.observe(line.canvas));
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => lines.forEach(line => line.fit()));  // their new tones

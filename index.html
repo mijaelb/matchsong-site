@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MatchSong · Automatically sync the original song to your video</title>
 <meta name="description" content="MatchSong swaps your video&rsquo;s recording for the original audio, perfectly in sync. On the App Store for iPhone and iPad; Android coming soon.">
-<meta name="theme-color" content="#16110D">
+<meta name="theme-color" content="#0D0B0A">
 <meta property="og:title" content="MatchSong">
 <meta property="og:description" content="Automatically sync the original song to your video.">
-<meta property="og:image" content="https://matchsong.com/og-image.jpg">
+<meta property="og:image" content="https://matchsong.com/og-image.jpg?v=3">
 <meta property="og:url" content="https://matchsong.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/InstrumentSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://matchsong.com/">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script src="home.js" type="module"></script>
 <script type="application/ld+json">
 {
@@ -47,43 +47,45 @@
 </header>
 
 <main>
-<section class="hero" data-paper="black">
+<section class="hero" id="demo" data-paper="black" data-hearing="recorded">
   <h1><span>Automatically sync</span> <em>the original song</em> <span>to your video.</span></h1>
   <p class="lead">Swap your video&rsquo;s recording for the original audio, perfectly in sync.</p>
-  <div class="stage" id="demo" data-hearing="recorded">
+  <div class="stage">
     <div class="light"></div>
-    <video id="video" muted playsinline preload="auto" poster="demo/poster.jpg" src="demo/dance.mp4#t=17.9"></video>
-    <canvas class="line" id="demo-line" data-line="becomes-one" aria-hidden="true"></canvas>
-    <div class="finder"><p><i></i><b id="sign" aria-hidden="true">REC 00:00</b><span id="heard" aria-live="polite"></span></p></div>
-    <div class="hear">
-      <button class="play" id="play" type="button" aria-label="Play, and hear the difference" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#play"/></svg></button>
+    <video id="video" muted playsinline preload="auto" poster="demo/poster.jpg" src="demo/dance.mp4?v=3#t=8.2"></video>
+    <p class="sign" aria-hidden="true"><i></i><b id="sign">REC 00:00</b></p>
+  </div>
+  <div class="on-line">
+    <canvas class="line" id="demo-line" data-line="through" aria-hidden="true"></canvas>
+    <div class="player">
+      <button class="play" id="play" type="button" aria-label="Play the demo" aria-describedby="hint" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#play"/></svg></button>
       <div class="switch" id="switch" role="radiogroup" aria-label="Sound">
         <button type="button" role="radio" id="pick-recorded" aria-checked="true"><svg aria-hidden="true"><use href="icons.svg#recorded"/></svg>Recorded</button>
         <button type="button" role="radio" id="pick-song" aria-checked="false" tabindex="-1"><svg aria-hidden="true"><use href="icons.svg#song"/></svg>Song</button>
         <div class="thumb" aria-hidden="true"><span><svg><use href="icons.svg#recorded"/></svg>Recorded</span><span><svg><use href="icons.svg#song"/></svg>Song</span></div>
       </div>
-      <p class="hint" aria-hidden="true">Hear the difference</p>
     </div>
+    <p class="hint" id="hint" role="status">Hear the difference</p>
   </div>
   <div class="get"><a class="store" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="162" height="54"></a><p>Free to try on <br>iPhone and iPad.</p></div>
 </section>
 
-<section class="how" id="how" data-paper="light">
+<section class="how" id="how" data-paper="warm">
   <h2>Three steps. <br><em>Done.</em></h2>
-  <canvas class="line" data-line="clean" aria-hidden="true"></canvas>
-  <div class="device"><video src="demo/app-steps.mp4?v=4" poster="demo/app-steps.jpg?v=4" muted loop playsinline preload="metadata" aria-label="MatchSong in use: a new project with a dance video, the song added and found in sync, then exported to Photos."></video></div>
+  <canvas class="line" id="steps-line" data-line="steps" aria-hidden="true"></canvas>
   <ol class="steps" id="steps">
-    <li data-from="0"><h3><button type="button">Pick your video</button></h3><p>Any video filmed while music played.</p></li>
-    <li data-from="3.49"><h3><button type="button">Add the song</button></h3><p>Choose the song file. MatchSong finds where it plays.</p></li>
-    <li data-from="19.25"><h3><button type="button">Export</button></h3><p>Your video, now with the real song, in original quality.</p></li>
+    <li data-reached data-from="0"><h3><button type="button">Pick your video</button></h3><p>Any video filmed while music played.</p></li>
+    <li data-reached data-from="3.19"><h3><button type="button">Add the song</button></h3><p>Choose the song file. MatchSong syncs it in seconds.</p></li>
+    <li data-reached data-from="18.79"><h3><button type="button">Export</button></h3><p>Your video, now with the real song, in original quality.</p></li>
   </ol>
+  <div class="device"><video src="demo/app-steps.mp4?v=5" poster="demo/app-steps.jpg?v=5" muted loop playsinline preload="metadata" aria-label="MatchSong in use: a new project with a dance video, the song added and found in sync, then exported to Photos."></video></div>
   <button class="button" id="watch" type="button"><svg aria-hidden="true"><use href="icons.svg#play"/></svg>Watch the 30-second film</button>
 </section>
 
 <section class="sync" data-paper="black">
   <h2>Lined up to <br>the <em>millisecond.</em></h2>
-  <p class="lead">Pull the song out of place. It finds its way back. MatchSong does that with your video, in a second or two.</p>
-  <div class="lanes" id="lanes" role="slider" tabindex="0" aria-label="The song&rsquo;s place under the recording" aria-valuemin="-1500" aria-valuemax="1500" aria-valuenow="0">
+  <p class="lead">Pull the song out of place. It finds its way back, as it does in your video.</p>
+  <div class="on-line lanes" id="lanes" role="slider" tabindex="0" aria-label="The song&rsquo;s place under the recording" aria-valuemin="-1500" aria-valuemax="1500" aria-valuenow="0">
     <canvas aria-hidden="true"></canvas>
     <b>Recorded</b><b>Song</b>
     <output id="lanes-read">In sync</output>
@@ -96,46 +98,41 @@
   </ul>
 </section>
 
-<section class="for" data-paper="light">
+<section class="for" data-paper="warm">
   <h2>For anyone <br>who <em>films music.</em></h2>
   <ul class="people">
-    <li><a href="dance-video-original-song.html"><svg aria-hidden="true"><use href="icons.svg#dancer"/></svg><b>Dancers</b><span>Class videos with the real song.</span></a></li>
-    <li><a href="dj-mix-on-crowd-videos.html"><svg aria-hidden="true"><use href="icons.svg#record"/></svg><b>DJs</b><span>Your mix on your crowd videos.</span></a></li>
-    <li><a href="concert-video-desk-recording.html"><svg aria-hidden="true"><use href="icons.svg#microphone"/></svg><b>Musicians</b><span>Your own recording on your gig videos.</span></a></li>
-    <li><a href="separate-microphone-iphone-video.html"><svg aria-hidden="true"><use href="icons.svg#camera"/></svg><b>Videographers</b><span>Clean audio on every clip.</span></a></li>
+    <li><a href="dance-video-original-song.html"><b>Dancers</b><svg aria-hidden="true"><use href="icons.svg#dancer"/></svg><span>Class videos with the real song.</span></a></li>
+    <li><a href="dj-mix-on-crowd-videos.html"><b>DJs</b><svg aria-hidden="true"><use href="icons.svg#record"/></svg><span>Your mix on your crowd videos.</span></a></li>
+    <li><a href="concert-video-desk-recording.html"><b>Musicians</b><svg aria-hidden="true"><use href="icons.svg#microphone"/></svg><span>Your own recording on your gig videos.</span></a></li>
+    <li><a href="separate-microphone-iphone-video.html"><b>Videographers</b><svg aria-hidden="true"><use href="icons.svg#camera"/></svg><span>Clean audio on every clip.</span></a></li>
   </ul>
 </section>
 
 <section class="blend" data-paper="black">
   <h2>Blend in <br>the <em>live sound.</em></h2>
-  <div class="mixer">
-    <button class="play" id="blend-play" type="button" aria-label="Play the song with the live sound" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#play"/></svg></button>
-    <label for="blend">Live sound under the song</label>
-    <input class="slider" id="blend" type="range" min="0" max="100" value="65">
-    <p class="ends" aria-hidden="true"><span>Off</span><span>As filmed</span></p>
+  <p class="lead">Slide the room&rsquo;s own sound in under the song, as much as you like.</p>
+  <div class="on-line">
+    <canvas class="line" id="blend-line" data-line="mixes" aria-hidden="true"></canvas>
+    <div class="player">
+      <button class="play" id="blend-play" type="button" aria-label="Play the song with the live sound" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#play"/></svg></button>
+      <span aria-hidden="true">Off</span>
+      <input class="slider" id="blend" type="range" min="0" max="100" value="65" aria-label="Live sound under the song">
+      <span aria-hidden="true">As filmed</span>
+    </div>
   </div>
-  <canvas class="line" id="blend-line" data-line="together" aria-hidden="true"></canvas>
 </section>
 
-<section class="price" id="price" data-paper="light">
+<section class="price" id="price" data-paper="warm">
   <h2>Hear it <br><em>before you pay.</em></h2>
-  <ol class="path">
-    <li>Pick your video<i>Free</i></li>
-    <li>Add the song<i>Free</i></li>
-    <li>Hear it in sync<i>Free</i></li>
-    <li>Adjust anything<i>Free</i></li>
-    <li>Save your video<i>Pro</i></li>
-  </ol>
   <ul class="plans">
-    <li data-best><h3>Yearly <i>Save 66%</i></h3><b>$19.99</b><p>a year, just $1.67 a month</p></li>
-    <li><h3>Monthly</h3><b>$4.99</b><p>a month, stop any time</p></li>
-    <li><h3>Lifetime</h3><b>$49.99</b><p>once, yours for good</p></li>
-    <li><h3>One video</h3><b>$3.99</b><p>once, for a single video</p></li>
+    <li><h3>Try it</h3><b>$0</b><p>Find the song, hear it in sync and edit, as long as you like.</p><a class="store" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="162" height="54"></a></li>
+    <li><h3>Save one video</h3><b>$3.99</b><p>pay once</p></li>
+    <li data-best><h3>Save every video</h3><b>$19.99</b><p>per year, just $1.67 a month</p></li>
   </ul>
-  <p>No watermark, no ads, no account. Prices in the United States; the App Store shows yours.</p>
+  <p>No watermark, no ads, no account. Monthly and lifetime are in the app. Prices in the United States; the App Store shows yours.</p>
 </section>
 
-<section class="questions" id="faq" data-paper="light">
+<section class="questions" id="faq" data-paper="warm">
   <h2>Good to <em>know.</em></h2>
   <div>
     <details><summary>Which songs can I use?</summary><p>Any song file you have (MP3, AAC, WAV, FLAC and more), or a better recording of the same music, like your DJ mix. Songs from streaming apps are locked and can&rsquo;t be used.</p></details>
@@ -147,13 +144,11 @@
   </div>
 </section>
 
-<section class="closing" data-paper="orange">
+<section class="closing" data-paper="ember">
   <h2>Your videos, <br>with the <br class="narrow"><em>real song.</em></h2>
+  <div class="get"><a class="store" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="162" height="54"></a><p>Free to try, no account. <br>Android coming soon.</p></div>
+  <p class="scan"><img class="qr" src="app-store-qr.svg" alt="" width="104" height="104">Scan with <br>your iPhone</p>
   <canvas class="line" data-line="ends" aria-hidden="true"></canvas>
-  <div class="get">
-    <p class="scan"><img class="qr" src="app-store-qr.svg" alt="" width="104" height="104">Scan with <br>your iPhone</p>
-    <div><a class="store" href="https://apps.apple.com/app/id6820799344"><img src="app-store.svg" alt="Download on the App Store" width="162" height="54"></a><p>Free to try, no account needed. <br>Android coming soon.</p></div>
-  </div>
 </section>
 </main>
 
@@ -165,7 +160,7 @@
 </footer>
 
 <dialog id="film" aria-label="The film">
-  <video src="demo/film.mp4?v=1" poster="demo/film.jpg?v=1" controls playsinline preload="none" aria-label="A 30-second film of MatchSong: a dance video with the sound the phone recorded, one tap to the original song in sync, how the song is found and the video exported."></video>
+  <video src="demo/film.mp4?v=2" poster="demo/film.jpg?v=2" controls playsinline preload="none" aria-label="A 30-second film of MatchSong: a dance video with the sound the phone recorded, one tap to the original song in sync, how the song is found and the video exported."></video>
   <form method="dialog"><button aria-label="Close"><svg aria-hidden="true"><use href="icons.svg#close"/></svg></button></form>
 </dialog>
 </body>
