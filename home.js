@@ -259,8 +259,15 @@ function showStep() {
 appVideo.addEventListener('play', showStep);
 steps.forEach((step, i) => step.querySelector('button').onclick = () => playFrom(appVideo, from(i)).catch(() => {}));
 
-// The 30-second film, with its sound, in front of the page; the demo stops meanwhile.
-const film = $('film'), filmVideo = film.querySelector('video');
-$('watch').onclick = () => { if (playing) pause(); film.showModal(); filmVideo.play().catch(() => {}); };
+// The film, with its sound, in front of the page; the demo stops meanwhile. A tap on it pauses it
+// and plays it on, as in the app; after its end, from the start.
+const film = $('film'), filmVideo = film.querySelector('video'), filmPlay = film.querySelector('button');
+const playFilm = () => (filmVideo.ended ? playFrom(filmVideo, 0) : filmVideo.play()).catch(() => {});
+$('watch').onclick = () => { if (playing) pause(); film.showModal(); playFilm(); };
+filmPlay.onclick = () => filmVideo.paused ? playFilm() : filmVideo.pause();
+filmVideo.onplay = filmVideo.onwaiting = filmVideo.onplaying = filmVideo.onpause = event => {
+  filmPlay.ariaPressed = !filmVideo.paused;
+  film.toggleAttribute('data-loading', event.type === 'waiting');
+};
 film.onclose = () => filmVideo.pause();
 film.onclick = event => { if (event.target === film) film.close(); };  // a tap beside it

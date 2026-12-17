@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/InstrumentSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://matchsong.com/">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script src="home.js" type="module"></script>
 <script type="application/ld+json">
 {
@@ -81,7 +81,7 @@
     <li data-reached data-from="18.79"><h3><button type="button">Export</button></h3><p>Your video, now with the real song, in original quality.</p></li>
   </ol>
   <div class="device"><video src="demo/app-steps.mp4?v=5" poster="demo/app-steps.jpg?v=5" muted loop playsinline preload="metadata" aria-label="MatchSong in use: a new project with a dance video, the song added and found in sync, then exported to Photos."></video></div>
-  <button class="button" id="watch" type="button"><svg aria-hidden="true"><use href="icons.svg#play"/></svg>Watch the 30-second film</button>
+  <button class="button" id="watch" type="button"><svg aria-hidden="true"><use href="icons.svg#play"/></svg>Watch the 24-second film</button>
 </section>
 
 <section class="sync" data-paper="black">
@@ -161,8 +161,9 @@
   <p class="credits">Demo: &ldquo;Portrait of a Dancer Sarah Lamb&rdquo; by Nowness (<a href="https://commons.wikimedia.org/wiki/File:Portrait_of_a_Dancer_Sarah_Lamb.webm">CC BY 3.0</a>), re-cut and recoloured; &ldquo;Persephone&rdquo; by Madam Snowflake (<a href="https://ccmixter.org/files/snowflake/22364">CC BY 2.5</a>); voices and footsteps by morganveilleux (CC0). The demo&rsquo;s room sound is simulated.</p>
 </footer>
 
-<dialog id="film" aria-label="The film">
-  <video src="demo/film.mp4?v=2" poster="demo/film.jpg?v=2" controls playsinline preload="none" aria-label="A 30-second film of MatchSong: a dance video with the sound the phone recorded, one tap to the original song in sync, how the song is found and the video exported."></video>
+<dialog id="film" aria-label="The film" autofocus>
+  <video src="demo/film.mp4?v=3" poster="demo/film.jpg?v=3" playsinline preload="none" aria-label="A 24-second film of MatchSong: a dancer to the echoing sound the phone recorded, then one tap to the original song and a whole company dances in time. The song is added in the app and synced automatically, and the video is saved in original quality."></video>
+  <button type="button" aria-label="Play the film" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#play"/></svg></button>
   <form method="dialog"><button aria-label="Close"><svg aria-hidden="true"><use href="icons.svg#close"/></svg></button></form>
 </dialog>
 </body>

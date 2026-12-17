@@ -30,7 +30,8 @@ p { color: var(--quiet); text-wrap: pretty; }
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 img, video { display: block; max-width: 100%; height: auto; }
 button { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+:where(:focus-visible) { border-radius: 8px; }  /* only for what has no round corners of its own */
 @media (min-width: 740px) {
   h2 { font-size: min(5vw, 72px); }
   h3 { font-size: clamp(17px, 2.25vw, 22px); }
@@ -388,12 +389,21 @@ footer nav a:hover { color: var(--text); }
   footer .credits { grid-column: 3 / 5; margin: 0; }
 }
 
-/* The film, in front of the page, with room above it for its cross */
+/* The film, in front of the page, with room above it for its cross. The whole film is a button that
+   plays and pauses it: the browser's own controls would lie on the app's, which the film shows. The
+   sign to play stands where the film's last picture is empty; it comes and goes while the film loads. */
 dialog { max-width: none; max-height: none; padding: 0; border: 0; background: none; overflow: visible; }
 dialog::backdrop { background: rgba(9, 8, 8, 0.88); }
-dialog video { display: block; height: min(100dvh - 124px, 940px); width: auto; aspect-ratio: 660 / 1430; border-radius: 30px; background: #0E0D0C; }
-dialog button { position: absolute; right: 0; bottom: calc(100% + 9px); display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; color: #EDE8DF; background: rgba(237, 232, 223, 0.16); }
-dialog button svg { width: 22px; height: 22px; }
+dialog:focus-visible { outline: 0; }  /* it has the focus when it opens, so that Safari frames nothing yet */
+dialog video { display: block; height: min(100dvh - 124px, 940px); width: auto; aspect-ratio: 6 / 13; border-radius: 30px; background: #0E0D0C; }
+dialog button { position: absolute; padding: 0; border: 0; }
+dialog > button { inset: 0; width: 100%; border-radius: 30px; background: none; }
+dialog > button svg { position: absolute; left: 50%; top: 79%; translate: -50% -50%; height: 9%; aspect-ratio: 1; padding: 4.5%; border-radius: 50%; color: #14110E; background: var(--text); transition: opacity 0.25s; }
+dialog > [aria-pressed='true'] svg { opacity: 0; }
+[data-loading] > button svg { animation: loading 0.7s 0.6s infinite alternate; }
+@keyframes loading { to { opacity: 1; } }
+dialog form button { right: 0; bottom: calc(100% + 9px); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #EDE8DF; background: rgba(237, 232, 223, 0.16); }
+dialog form svg { width: 22px; height: 22px; }
 
 /* For people who asked their device for less motion nothing moves: things only fade in. */
 @media (prefers-reduced-motion: reduce) {
