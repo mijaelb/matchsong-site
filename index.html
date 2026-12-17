@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/InstrumentSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://matchsong.com/">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script src="home.js" type="module"></script>
 <script type="application/ld+json">
 {
@@ -53,6 +53,7 @@
   <div class="stage">
     <div class="light"></div>
     <video id="video" muted playsinline preload="auto" poster="demo/poster.jpg" src="demo/dance.mp4?v=3#t=8.2"></video>
+    <canvas id="echoes" width="480" height="360" aria-hidden="true"></canvas>
     <p class="sign" aria-hidden="true"><i></i><b id="sign">REC 00:00</b></p>
   </div>
   <div class="on-line">
@@ -72,6 +73,7 @@
 
 <section class="how" id="how" data-paper="warm">
   <h2>Three steps. <br><em>Done.</em></h2>
+  <p class="lead">No more wasting time syncing <s>by hand.</s></p>
   <canvas class="line" id="steps-line" data-line="steps" aria-hidden="true"></canvas>
   <ol class="steps" id="steps">
     <li data-reached data-from="0"><h3><button type="button">Pick your video</button></h3><p>Any video filmed while music played.</p></li>

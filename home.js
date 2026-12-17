@@ -2,17 +2,18 @@
 // or with the song in its place), the live sound mixed under the song, the app's three steps, and
 // the film. The line of sound, the light on the stage and the logo move with what is heard.
 import { still } from './sound.js';
+import { Echoes } from './echoes.js';
 import './page.js';
 import './lock.js';
 
 const $ = id => document.getElementById(id);
 const demo = $('demo'), video = $('video'), sign = $('sign'), hint = $('hint'), blend = $('blend');
-const demoLine = $('demo-line').line, blendLine = $('blend-line').line;
+const demoLine = $('demo-line').line, blendLine = $('blend-line').line, echoes = new Echoes(video, $('echoes'));
 
-// The demo's moments, in seconds: beats of the music where the picture cuts.
+// The demo's moments, in seconds: beats of the music, most of them where the picture cuts.
 const FIRST = 1.72;  // the dancer appears
 const TURN = 6.55;   // here the recording becomes the song by itself
-const EARLY = 10.18; // and here when the silent dance first begins, from its still picture
+const EARLY = 10.78; // and here when the silent dance first begins, from its still picture: a beat after a cut, with the dancer's echoes far apart
 const DARK = 21;     // the light is out
 const REST = 8.2;    // the still picture: the dancer stretched as far as arms and legs go
 const LENGTH = 22;
@@ -211,6 +212,7 @@ function show() {
   const moving = { speed: playing ? 150 : 26, loudness: playing ? 0.45 + 0.7 * loud : 1 };
   demoLine.glide({ ...moving, echoes: song ? -1 : playing ? 1 : 0 });
   blendLine.glide({ ...moving, room: blend.value / 100 });
+  echoes.heard = !song;
 }
 
 /// What the stage's corner says: the phone's camera counting, or the song in its place.
